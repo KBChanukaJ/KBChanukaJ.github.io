@@ -195,17 +195,28 @@
     }
   }));
 
-  /* ---------- Contact form (opens the visitor's email app) ---------- */
+  /* ---------- Contact form (sent to my inbox via FormSubmit) ---------- */
   const form = $('#contact-form');
   const TO = 'buddhichanuka@gmail.com';
+  // FormSubmit forwards the form to this address. The very first message
+  // triggers a one-time "Activate form" email that must be confirmed.
+  const ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const statusEl = $('#form-status');
+  function setStatus(kind, html) {
+    statusEl.className = 'form-status ' + kind;
+    statusEl.innerHTML = html;
+    statusEl.hidden = !html;
+  }
   function setError(input, msg) {
     const field = input.closest('.field');
     field.classList.toggle('invalid', !!msg);
     field.querySelector('.error').textContent = msg || '';
     return !msg;
   }
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (form.elements._honey.value) return; // spam bot filled the hidden field
     const name = form.elements.name, email = form.elements.email, subject = form.elements.subject, message = form.elements.message;
     let ok = true;
     ok = setError(name, name.value.trim() ? '' : 'Please enter your name.') && ok;
@@ -214,11 +225,43 @@
     if (!ok) { form.querySelector('.invalid input, .invalid textarea').focus(); return; }
 
     const subj = subject.value.trim() || 'Hello from your website';
-    const body = `${message.value.trim()}\n\n— ${name.value.trim()} (${email.value.trim()})`;
-    window.location.href = `mailto:${TO}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-    toast('Opening your email app…');
+    const mailto = `mailto:${TO}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(`${message.value.trim()}\n\n— ${name.value.trim()} (${email.value.trim()})`)}`;
+    const fallback = `You can also email me directly at <a href="${mailto}">${TO}</a>.`;
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Sending…';
+    setStatus('', '');
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: name.value.trim(),
+          email: email.value.trim(),
+          message: message.value.trim(),
+          _subject: `Portfolio message: ${subj}`,
+          _replyto: email.value.trim(),
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && String(data.success) === 'true') {
+        setStatus('ok', '<i class="bi bi-check-circle"></i> Thanks! Your message has been sent — I\'ll get back to you soon.');
+        form.reset();
+        toast('Message sent');
+      } else {
+        const reason = data.message ? data.message.replace(/[<>&]/g, '') + ' ' : '';
+        setStatus('err', `<i class="bi bi-exclamation-triangle"></i> Sorry, the message couldn't be sent. ${reason}${fallback}`);
+      }
+    } catch (err) {
+      setStatus('err', `<i class="bi bi-wifi-off"></i> Couldn't reach the mail service (are you offline?). ${fallback}`);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="bi bi-send"></i> Send message';
+    }
   });
-  $$('input, textarea', form).forEach((el) => el.addEventListener('input', () => setError(el, '')));
+  $$('.field input, .field textarea', form).forEach((el) => el.addEventListener('input', () => setError(el, '')));
 
   /* ---------- Footer year ---------- */
   $('#year').textContent = new Date().getFullYear();
