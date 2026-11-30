@@ -1,0 +1,116 @@
+/* ==========================================================
+   More features: certifications, GitHub live, project viewer,
+   side dots, text size, listen, matrix easter egg, install
+   ========================================================== */
+
+/* ---------- Text size ---------- */
+body { font-size: 1rem; }
+[data-text="sm"] { font-size: 93.75%; }
+[data-text="lg"] { font-size: 112.5%; }
+
+/* ---------- Certifications ---------- */
+.cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cert-card { display: flex; gap: 16px; padding: 22px; align-items: flex-start; }
+.cert-icon {
+  width: 48px; height: 48px; flex: none; border-radius: 12px; display: grid; place-items: center; font-size: 1.35rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+  box-shadow: 0 8px 18px -8px var(--accent);
+}
+.cert-year { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+.cert-card h3 { font-size: 1.02rem; margin: 2px 0 4px; }
+.cert-card p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+
+/* ---------- GitHub live ---------- */
+.gh-profile {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center;
+  margin: -16px auto 28px; padding: 12px 18px; width: fit-content; max-width: 100%;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+}
+.gh-profile img { width: 40px; height: 40px; border-radius: 50%; }
+.gh-profile strong { font-size: 0.95rem; }
+.gh-profile .gh-stat { font-size: 0.88rem; color: var(--text-muted); }
+.gh-profile .gh-stat b { color: var(--text); }
+.gh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gh-card { padding: 22px; display: flex; flex-direction: column; gap: 10px; min-height: 170px; }
+.gh-card h3 { font-size: 1.02rem; margin: 0; display: flex; align-items: center; gap: 8px; word-break: break-word; }
+.gh-card h3 i { color: var(--text-muted); }
+.gh-card h3 a { color: var(--text); }
+.gh-card h3 a:hover { color: var(--accent); }
+.gh-card p { color: var(--text-muted); font-size: 0.9rem; margin: 0; flex: 1; }
+.gh-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--text-muted); }
+.gh-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.lang-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--dot, var(--accent)); }
+.gh-skeleton { position: relative; overflow: hidden; }
+.gh-skeleton::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--text) 6%, transparent) 50%, transparent 80%);
+  animation: shimmer 1.3s infinite;
+}
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.gh-error { grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 24px; }
+.gh-more { text-align: center; margin: 28px 0 0; }
+
+/* ---------- Project detail viewer ---------- */
+.pv-overlay {
+  position: fixed; inset: 0; z-index: 245; display: grid; place-items: center; padding: 20px;
+  background: rgba(5, 8, 15, 0.65); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; perspective: 1400px;
+}
+.pv-overlay.open { opacity: 1; visibility: visible; }
+.pv {
+  width: min(960px, 100%); max-height: calc(100vh - 40px); overflow: auto;
+  display: grid; grid-template-columns: 1.25fr 1fr;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.6);
+  transform: rotateY(-25deg) scale(0.9); opacity: 0; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s;
+}
+.pv-overlay.open .pv { transform: none; opacity: 1; }
+.pv.swap-next { animation: pvNext 0.35s ease; }
+.pv.swap-prev { animation: pvPrev 0.35s ease; }
+@keyframes pvNext { from { transform: rotateY(25deg) translateX(30px); opacity: 0.2; } to { transform: none; opacity: 1; } }
+@keyframes pvPrev { from { transform: rotateY(-25deg) translateX(-30px); opacity: 0.2; } to { transform: none; opacity: 1; } }
+.pv-media { background: var(--surface-2); display: grid; place-items: center; min-height: 280px; }
+.pv-media img { width: 100%; height: 100%; object-fit: cover; }
+.pv-body { padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.pv-body h3 { font-size: 1.4rem; margin: 0; }
+.pv-body p { color: var(--text-muted); margin: 0; }
+.pv-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+.pv-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border); }
+.pv-count { font-family: var(--mono); font-size: 0.8rem; color: var(--text-muted); }
+.pv-close { position: absolute; top: 16px; right: 16px; z-index: 2; }
+.details-btn { margin-top: auto; }
+.project-body .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.project-body .btn-row .btn { margin-top: 0; }
+
+/* ---------- Side dot navigation ---------- */
+.dot-nav { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 80; display: flex; flex-direction: column; gap: 12px; }
+.dot-nav a { position: relative; display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--border); transition: transform 0.2s, background-color 0.2s; }
+.dot-nav a:hover, .dot-nav a.active { background: var(--accent); transform: scale(1.35); }
+.dot-nav a span {
+  position: absolute; right: 22px; top: 50%; transform: translateY(-50%) translateX(6px); white-space: nowrap;
+  padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+  background: var(--text); color: var(--bg); opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.15s;
+}
+.dot-nav a:hover span, .dot-nav a:focus-visible span { opacity: 1; transform: translateY(-50%); }
+
+/* ---------- Listen + install ---------- */
+.summary-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.summary-head .btn { font-size: 0.82rem; padding: 6px 12px; }
+#listen-btn.speaking { border-color: var(--accent); color: var(--accent); }
+.install-btn { width: 100%; margin-top: 4px; }
+
+/* ---------- Matrix easter egg ---------- */
+.matrix-canvas { position: fixed; inset: 0; z-index: 400; background: #000; cursor: pointer; }
+.matrix-hint { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 401; color: #3fb950; font-family: var(--mono); font-size: 0.85rem; background: rgba(0, 0, 0, 0.7); padding: 6px 14px; border-radius: 8px; }
+
+@media (max-width: 1100px) { .dot-nav { display: none; } }
+@media (max-width: 920px) {
+  .cert-grid, .gh-grid { grid-template-columns: repeat(2, 1fr); }
+  .pv { grid-template-columns: 1fr; }
+  .pv-media { min-height: 200px; max-height: 280px; }
+}
+@media (max-width: 640px) {
+  .cert-grid, .gh-grid { grid-template-columns: 1fr; }
+  .pv-overlay { padding: 0; }
+  .pv { max-height: 100vh; height: 100%; border-radius: 0; }
+  .gh-profile { border-radius: 16px; }
+}

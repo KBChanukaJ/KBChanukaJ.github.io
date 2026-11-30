@@ -1,1100 +1,750 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Buddhi Chanuka Jayashan</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <title>Chanuka Jayashan — Full-Stack Software Engineer</title>
+  <meta name="description" content="Chanuka Jayashan is a Full-Stack Software Engineer in Colombo, Sri Lanka, building FinTech products with Java, Spring Boot and Angular.">
+  <meta name="keywords" content="Chanuka Jayashan, Full-Stack Developer, Java, Spring Boot, Angular, Software Engineer, Sri Lanka">
+  <meta name="theme-color" content="#0f9d8a">
 
-  <!-- Favicons -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chanuka Jayashan — Full-Stack Software Engineer">
+  <meta property="og:description" content="Java, Spring Boot and Angular engineer building secure, scalable FinTech products.">
+  <meta property="og:image" content="assets/img/profile.jpg">
+
+  <!-- Apply saved / system theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      var a = localStorage.getItem('accent');
+      if (a && a !== 'teal') document.documentElement.setAttribute('data-accent', a);
+      if (localStorage.getItem('motion') === 'off') document.documentElement.setAttribute('data-motion', 'off');
+      var ts = localStorage.getItem('textsize');
+      if (ts === 'sm' || ts === 'lg') document.documentElement.setAttribute('data-text', ts);
+      document.documentElement.classList.remove('no-js');
+    })();
+  </script>
+
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Satisfy" rel="stylesheet">
-  <link href='https://fonts.googleapis.com/css?family=JetBrains Mono' rel='stylesheet'>
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-
+  <link href="assets/css/site.css" rel="stylesheet">
+  <link href="assets/css/terminal.css" rel="stylesheet">
+  <link href="assets/css/extras.css" rel="stylesheet">
+  <link href="assets/css/features.css" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-  <header id="header" class="fixed-top d-flex justify-content-center align-items-center header-transparent">
+  <!-- ================= Header ================= -->
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Chanuka Jayashan, home">
+        <span class="brand-mark">CJ</span>
+        <span>Chanuka<span class="hide-mobile"> Jayashan</span></span>
+      </a>
 
-    <nav id="navbar" class="navbar">
-      <ul>
-        <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
-        <li><a class="nav-link scrollto" href="#about">About</a></li>
-        <li><a class="nav-link scrollto" href="#tools">Tools</a></li>
-        <li><a class="nav-link scrollto" href="#education">Education</a></li>
-        <li><a class="nav-link scrollto" href="#experience">Experience</a></li>
-        <li><a class="nav-link scrollto" href="#services">Services</a></li>
-        <li><a class="nav-link scrollto" href="#testimonials">Recommendation</a></li>
-        <li><a class="nav-link scrollto " href="#portfolio">Key Projects</a></li>
-        <!-- <li class="dropdown"><a href="#"><span>Drop Down</span> <i class="bi bi-chevron-down"></i></a>
-          <ul>
-            <li><a href="#">Drop Down 1</a></li>
-            <li class="dropdown"><a href="#"><span>Deep Drop Down</span> <i class="bi bi-chevron-right"></i></a>
-              <ul>
-                <li><a href="#">Deep Drop Down 1</a></li>
-                <li><a href="#">Deep Drop Down 2</a></li>
-                <li><a href="#">Deep Drop Down 3</a></li>
-                <li><a href="#">Deep Drop Down 4</a></li>
-                <li><a href="#">Deep Drop Down 5</a></li>
-              </ul>
-            </li>
-            <li><a href="#">Drop Down 2</a></li>
-            <li><a href="#">Drop Down 3</a></li>
-            <li><a href="#">Drop Down 4</a></li>
-          </ul>
-        </li> -->
-        <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
-        <li>
-          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark mode">
-            <i class="bi bi-sun-fill" id="theme-icon"></i>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#journey">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#recommendations">Recommendations</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn search-launch" type="button" data-open-palette aria-label="Search and commands (Ctrl + K)" title="Search and commands (Ctrl + K)">
+          <i class="bi bi-search" aria-hidden="true"></i><span class="label">Search</span><span class="kbd">Ctrl K</span>
+        </button>
+        <div class="settings-wrap">
+          <button class="icon-btn" id="settings-btn" type="button" aria-label="Display settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-pop" title="Display settings">
+            <i class="bi bi-sliders" aria-hidden="true"></i>
           </button>
-        </li>
-      </ul>
-      <i class="bi bi-list mobile-nav-toggle"></i>
-    </nav>
-
+          <div class="settings-pop" id="settings-pop" role="dialog" aria-label="Display settings">
+            <h4>Accent colour</h4>
+            <div class="swatches" id="swatches"></div>
+            <h4>Theme</h4>
+            <div class="seg" id="seg-theme"><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div>
+            <h4>3D &amp; animations</h4>
+            <div class="seg" id="seg-motion"><button type="button" data-v="on">On</button><button type="button" data-v="off">Off</button></div>
+            <h4>Text size</h4>
+            <div class="seg" id="seg-text"><button type="button" data-v="sm" aria-label="Smaller text">A−</button><button type="button" data-v="md" aria-label="Normal text">A</button><button type="button" data-v="lg" aria-label="Larger text">A+</button></div>
+            <button type="button" class="btn btn-ghost btn-sm install-btn" id="install-btn" hidden><i class="bi bi-download"></i> Install as app</button>
+          </div>
+        </div>
+        <button class="icon-btn term-launch" type="button" data-open-terminal aria-label="Open terminal (Ctrl + `)" title="Open terminal (Ctrl + `)">&gt;_</button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <i class="bi bi-moon-stars" aria-hidden="true"></i>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm hide-mobile">Let's talk</a>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
   </header>
 
-<section id="hero">
-  <div class="hero-container" id="hero-container">
-    <div id="flashlight-cursor"></div>
-    <h1 id="name">Chanuka Jayashan</h1>
-    <h2 id="description">
-      <span id="i-am">I am</span> <span id="role">FullStack Developer</span>
-    </h2>
-    <br><br>
-  </div>
-</section>
+  <!-- ================= Hero ================= -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="status-badge"><span class="status-dot"></span> Open to freelance &amp; collaboration</div>
+        <h1>Hi, I'm <span class="grad">Chanuka Jayashan</span></h1>
+        <p class="hero-role">&gt; <span class="typed" id="typed">Full-Stack Developer</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="hero-lead">I build secure, scalable FinTech products end to end — from Spring Boot microservices and tuned SQL to clean, responsive Angular interfaces.</p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary"><i class="bi bi-grid-1x2"></i> View my work</a>
+          <a href="#contact" class="btn btn-ghost"><i class="bi bi-envelope"></i> Contact me</a>
+          <button type="button" class="btn btn-ghost" data-open-terminal><i class="bi bi-terminal"></i> Terminal mode <span class="kbd hide-mobile">Ctrl + `</span></button>
+        </div>
+
+        <div class="social-row">
+          <a href="https://github.com/KBChanukaJ" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/in/buddhi-chanuka-jayashan-b0aa57194/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://twitter.com/buddhi_chanuka" target="_blank" rel="noopener" aria-label="X / Twitter"><i class="bi bi-twitter"></i></a>
+          <a href="https://www.instagram.com/chanukaj49/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://wa.me/94711866883" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong data-count="2" data-suffix="+">2+</strong><span>Years in industry</span></div>
+          <div class="stat"><strong data-count="8">8</strong><span>Featured projects</span></div>
+          <div class="stat"><strong>BICT</strong><span>Hons. degree</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-stage">
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="hero-photo">
+            <img src="assets/img/profile.jpg" alt="Portrait of Chanuka Jayashan" width="720" height="1080" fetchpriority="high">
+          </div>
+          <div class="float-card fc-1"><i class="bi bi-briefcase"></i><div>Central Finance PLC<small>Associate Software Engineer</small></div></div>
+          <div class="float-card fc-2"><i class="bi bi-braces"></i><div>Java · Spring · Angular</div></div>
+        </div>
+      </div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="Scroll to About"><i class="bi bi-chevron-double-down"></i></a>
+  </section>
 
   <main id="main">
 
-    <section id="about" class="about">
+    <!-- ================= About ================= -->
+    <section id="about" class="section-alt">
       <div class="container">
-    
-        <div class="section-title">
-          <span>About Me</span>
-          <h2>About Me</h2>
-          <p>"Unlocking Creativity through Code: Explore My Journey as a Software Engineer"</p>
-        </div>
-    
-        <div class="row">
-          <div class="image col-lg-4 d-flex align-items-stretch justify-content-center justify-content-lg-start"></div>
-          <div class="col-lg-8 d-flex flex-column align-items-stretch">
-            <div class="content ps-lg-4 d-flex flex-column justify-content-center">
-              <div class="row">
-                <div class="col-lg-6">
-                  <ul>
-                    <li><i class="bi bi-chevron-right"></i> <strong>Name:</strong> <span>Kanaththage Buddhi Chanuka Jaysahan</span></li>
-                    <li><i class="bi bi-chevron-right"></i> <strong>GitHub Username:</strong> <span>KBChanukaJ</span></li>
-                    <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+94 77 913 4741</span></li>
-                    <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Colombo, Sri Lanka</span></li>
-                  </ul>
-                </div>
-                <div class="col-lg-6">
-                  <ul>
-                    <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span>24</span></li>
-                    <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>Bachelor (BICT)</span></li>
-                    <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>buddhichanuka@gmail.com</span></li>
-                    <li><i class="bi bi-chevron-right"></i> <strong>Civil Status:</strong> <span>Single</span></li>
-                  </ul>
-                </div>
-              </div>
-              <div class="row mt-4">
-                <div class="col-12">
-                  <h3 class="resume-title">Summary</h3>
-                  <p>
-                    Full-Stack Software Engineer with expertise in Java/Spring Boot and frontend development (Angular, TypeScript). Proven ability to build end-to-end solutions for FinTech applications, from scalable backend microservices to responsive UIs. Combines strong OOP, SOLID principles, and SQL optimization with polished frontend skills for seamless system integration.
-                  </p>
-                </div>
-              </div>
-
-              <div class="skills-content">
-                <h3 class="resume-title">Personal Skills</h3>
-                <div class="row">
-                  <div class="col-md-6">
-                    <ul>
-                      <li><i class="bi bi-check-circle"></i> Problem solving & critical thinking</li>
-                      <li><i class="bi bi-check-circle"></i> Clear communication (English/Sinhala)</li>
-                      <li><i class="bi bi-check-circle"></i> Collaboration & team leadership</li>
-                    </ul>
-                  </div>
-                  <div class="col-md-6">
-                    <ul>
-                      <li><i class="bi bi-check-circle"></i> Adaptability & continuous learning</li>
-                      <li><i class="bi bi-check-circle"></i> Ownership, reliability, and delivery focus</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-    
-          </div>
-        </div>
-    
-      </div>
-    </section>
-    
-
-    <section id="tools" class="skills">
-      <div class="container">
-
-        <div class="section-title">
-          <span>Tools & Technologies</span>
-          <h2>Tools & Technologies</h2>
-          <p>End-to-end stack for building secure, scalable, and polished products.</p>
+        <div class="section-head reveal">
+          <span class="eyebrow">About me</span>
+          <h2>Unlocking creativity through code</h2>
+          <p>A quick look at who I am and how I work.</p>
         </div>
 
-        <div class="row gy-4">
-          <div class="col-md-6 col-lg-3 d-flex align-items-stretch">
-            <div class="icon-box">
-              <div class="icon"><i class="bi bi-cpu"></i></div>
-              <h4>Backend</h4>
-              <p>Java, Spring Boot/Framework, Microservices, RESTful APIs, JUnit.</p>
-            </div>
+        <div class="about-grid">
+          <div class="card about-text reveal">
+            <h3 class="summary-head">Summary <button type="button" class="btn btn-ghost btn-sm" id="listen-btn" hidden><i class="bi bi-volume-up"></i> <span>Listen</span></button></h3>
+            <p>Full-Stack Software Engineer with expertise in Java/Spring Boot and frontend development (Angular, TypeScript). Proven ability to build end-to-end solutions for FinTech applications, from scalable backend microservices to responsive UIs.</p>
+            <p>I combine strong OOP, SOLID principles and SQL optimization with polished frontend skills for seamless system integration.</p>
+
+            <h3 style="margin-top:24px">Personal skills</h3>
+            <ul class="trait-list">
+              <li><i class="bi bi-check2-circle"></i> Problem solving &amp; critical thinking</li>
+              <li><i class="bi bi-check2-circle"></i> Clear communication (English / Sinhala)</li>
+              <li><i class="bi bi-check2-circle"></i> Collaboration &amp; team leadership</li>
+              <li><i class="bi bi-check2-circle"></i> Adaptability &amp; continuous learning</li>
+              <li><i class="bi bi-check2-circle"></i> Ownership, reliability &amp; delivery focus</li>
+            </ul>
           </div>
-          <div class="col-md-6 col-lg-3 d-flex align-items-stretch">
-            <div class="icon-box">
-              <div class="icon"><i class="bi bi-window-stack"></i></div>
-              <h4>Frontend</h4>
-              <p>Angular, TypeScript, HTML5/CSS3, Bootstrap, Vue.js, responsive UI.</p>
+
+          <div class="card facts reveal">
+            <div class="fact">
+              <div class="fact-icon"><i class="bi bi-person"></i></div>
+              <div><small>Full name</small><span>Kanaththage Buddhi Chanuka Jayashan</span></div>
             </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex align-items-stretch">
-            <div class="icon-box">
-              <div class="icon"><i class="bi bi-database-check"></i></div>
-              <h4>Data</h4>
-              <p>MySQL, Oracle, Azure SQL; indexing, stored procs, query tuning.</p>
+            <div class="fact">
+              <div class="fact-icon"><i class="bi bi-geo-alt"></i></div>
+              <div><small>Based in</small><span>Colombo, Sri Lanka</span></div>
             </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex align-items-stretch">
-            <div class="icon-box">
-              <div class="icon"><i class="bi bi-shield-lock"></i></div>
-              <h4>Security & Ops</h4>
-              <p>JWT, RBAC, Git, IntelliJ, API design, CI-friendly testing.</p>
+            <div class="fact">
+              <div class="fact-icon"><i class="bi bi-mortarboard"></i></div>
+              <div><small>Degree</small><span>BICT (Hons), University of Ruhuna</span></div>
+            </div>
+            <div class="fact">
+              <div class="fact-icon"><i class="bi bi-envelope"></i></div>
+              <div><small>Email</small><span>buddhichanuka@gmail.com</span></div>
+              <button class="copy-btn" type="button" data-copy="buddhichanuka@gmail.com" aria-label="Copy email address"><i class="bi bi-clipboard"></i></button>
+            </div>
+            <div class="fact">
+              <div class="fact-icon"><i class="bi bi-github"></i></div>
+              <div><small>GitHub</small><a href="https://github.com/KBChanukaJ" target="_blank" rel="noopener"><span>KBChanukaJ</span></a></div>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <section id="education" class="resume">
+    <!-- ================= Skills ================= -->
+    <section id="skills">
       <div class="container">
-
-        <div class="section-title">
-          <span>Education</span>
-          <h2>Education</h2>
+        <div class="section-head reveal">
+          <span class="eyebrow">Tools &amp; technologies</span>
+          <h2>My stack</h2>
+          <p>End-to-end tooling for building secure, scalable and polished products.</p>
         </div>
 
-        <div class="row">
-          <div class="col-lg-6">
-
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4>GCE Ordinary Level in Sri Lanka</h4>
-              <h5>2015</h5>
-              <p><em>WP / Ho / Homagama Maha Vidyalaya.</em></p>
-              <p>Successfully passing the Ordinary Level (OL) exam in Sri Lanka with 5 A grades, 2 B grades, 1 C grade, and 1 S grade signifies my dedication and comprehensive understanding of the subjects. This achievement reflects my commitment to academic excellence and sets a strong foundation for future endeavors.</p>
-            </div>
-
-            <div class="resume-item">
-              <h4>GCE Advance Level in Sri Lanka</h4>
-              <h5>2018</h5>
-              <p><em>Lumbini College, Colombo 05 </em></p>
-              <p>Passing the Advanced Level (AL) exam in Sri Lanka with 2 B grades and 1 C grade highlights my commitment to academic success. These results represent a solid foundation for my future endeavors.</p>
-            </div>
-
+        <div class="globe-wrap">
+          <div class="globe-copy reveal">
+            <h3>Interactive tech globe</h3>
+            <p>Every technology I use day to day, in 3D. The highlighted ones are my core stack.</p>
+            <p class="hint"><i class="bi bi-hand-index-thumb"></i> Drag to spin · click a technology to see related projects</p>
           </div>
-
-          <div class="col-lg-6">
-            <h3 class="resume-title">High Studies</h3>
-            <div class="resume-item">
-              <h4>BICT (Hons) - Bachelor of Information Communication and Technology</h4>
-              <h5>2020 - 2024</h5>
-              <p><em>University of Ruhuna, Sri Lanka. GPA: 3.20 / 4.00</em></p>
-              <p>
-              <ul>
-                <li>Four-year professional program covering software engineering, web development, networking, and applied ICT.</li>
-                <li>Emphasis on Java, software architecture, databases, and full-stack web projects.</li>
-                <li>Completed industrial training and research projects to apply theory in real-world settings.</li>
-                <li>Prepared for software engineering roles with strong grounding in OOP, design principles, and system design.</li>
-              </ul>
-              </p>
-            </div>
+          <div class="globe" id="skills-globe" role="group" aria-label="Technologies — select one to find related projects"></div>
         </div>
 
+        <div class="skills-grid">
+          <article class="card card-hover skill-card reveal">
+            <div class="skill-icon"><i class="bi bi-cpu"></i></div>
+            <h3>Backend</h3>
+            <p>Services and APIs built to scale.</p>
+            <div class="chip-row"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Microservices</span><span class="chip">REST APIs</span><span class="chip">JUnit</span></div>
+          </article>
+          <article class="card card-hover skill-card reveal">
+            <div class="skill-icon"><i class="bi bi-window-stack"></i></div>
+            <h3>Frontend</h3>
+            <p>Responsive, accessible interfaces.</p>
+            <div class="chip-row"><span class="chip">Angular</span><span class="chip">TypeScript</span><span class="chip">HTML5 / CSS3</span><span class="chip">Bootstrap</span><span class="chip">Vue.js</span></div>
+          </article>
+          <article class="card card-hover skill-card reveal">
+            <div class="skill-icon"><i class="bi bi-database-check"></i></div>
+            <h3>Data</h3>
+            <p>Fast, reliable data layers.</p>
+            <div class="chip-row"><span class="chip">Oracle</span><span class="chip">MySQL</span><span class="chip">Azure SQL</span><span class="chip">Stored procedures</span><span class="chip">Query tuning</span></div>
+          </article>
+          <article class="card card-hover skill-card reveal">
+            <div class="skill-icon"><i class="bi bi-shield-lock"></i></div>
+            <h3>Security &amp; Ops</h3>
+            <p>Safe by default, easy to ship.</p>
+            <div class="chip-row"><span class="chip">JWT</span><span class="chip">RBAC</span><span class="chip">Git</span><span class="chip">IntelliJ</span><span class="chip">API design</span></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section id="experience" class="resume">
+    <!-- ================= Experience & Education ================= -->
+    <section id="journey" class="section-alt">
       <div class="container">
-    
-        <div class="section-title">
-          <span>Working Experience</span>
-          <h2>Working Experience</h2>
+        <div class="section-head reveal">
+          <span class="eyebrow">My journey</span>
+          <h2>Experience &amp; education</h2>
+          <p>Where I've worked and what I've studied.</p>
         </div>
-    
-        <div class="row">
 
-          <div class="col-lg-6">
-            <h3 class="resume-title">Associate Software Engineer (FinTech)</h3>
-            <div class="resume-item">
-              <h4>Central Finance PLC - Colombo, Sri Lanka</h4>
-              <h5>Feb 2025 - Present</h5>
-              <p><em>Type - Hybrid</em></p>
-              <ul>
-                <li>Develop and maintain financial software using Angular frontends and Spring Boot microservices with secure RESTful APIs, JWT auth, and RBAC.</li>
-                <li>Optimize Oracle DB performance with stored procedures, triggers, functions, and sequences for double-entry accounting, payments, refunds, and EOD automation.</li>
-                <li>Collaborate across teams to enhance data integrity and reliability while mentoring junior developers on backend best practices.</li>
-                <li>Support UAT/QA cycles to ensure software quality and compliance with business requirements.</li>
-              </ul>
-            </div>
+        <div class="tabs-wrap reveal">
+          <div class="tabs" role="tablist" aria-label="Journey">
+            <button class="tab-btn" role="tab" id="tab-work" aria-controls="panel-work" aria-selected="true"><i class="bi bi-briefcase"></i> Work</button>
+            <button class="tab-btn" role="tab" id="tab-edu" aria-controls="panel-edu" aria-selected="false" tabindex="-1"><i class="bi bi-mortarboard"></i> Education</button>
           </div>
+        </div>
 
-          <div class="col-lg-6">
-            <h3 class="resume-title">Intern Software Engineer</h3>
-            <div class="resume-item">
-              <h4>NAVITSA Technologies - Colombo, Sri Lanka</h4>
-              <h5>Jun 2024 - Feb 2025</h5>
-              <p><em>Type - Hybrid</em></p>
-              <p><strong>Projects:</strong></p>
-              <ul>
-                <li>
-                  <strong>MyDent.lk – Web Application for Booking Dental Appointments</strong>
+        <div class="tab-panel" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
+          <div class="timeline">
+            <div class="tl-item reveal">
+              <article class="card tl-card">
+                <div class="tl-top">
+                  <h3>Associate Software Engineer (FinTech)</h3>
+                  <span class="chip chip-accent">Feb 2025 – Present</span>
+                </div>
+                <div class="tl-org"><span><i class="bi bi-building"></i> Central Finance PLC</span><span><i class="bi bi-geo-alt"></i> Colombo · Hybrid</span></div>
+                <ul>
+                  <li>Develop and maintain financial software using Angular frontends and Spring Boot microservices with secure RESTful APIs, JWT auth and RBAC.</li>
+                  <li>Optimize Oracle DB performance with stored procedures, triggers, functions and sequences for double-entry accounting, payments, refunds and EOD automation.</li>
+                  <li>Collaborate across teams to enhance data integrity and reliability while mentoring junior developers on backend best practices.</li>
+                  <li>Support UAT/QA cycles to ensure software quality and compliance with business requirements.</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="tl-item reveal">
+              <article class="card tl-card">
+                <div class="tl-top">
+                  <h3>Intern Software Engineer</h3>
+                  <span class="chip">Jun 2024 – Feb 2025</span>
+                </div>
+                <div class="tl-org"><span><i class="bi bi-building"></i> NAVITSA Technologies</span><span><i class="bi bi-geo-alt"></i> Colombo · Hybrid</span></div>
+                <div class="tl-sub">
+                  <h4>MyDent.lk — dental appointment booking</h4>
                   <ul>
                     <li>Developed Spring Boot REST APIs for scheduling with JWT authentication and MySQL integration.</li>
-                    <li>Built responsive Angular interfaces with TypeScript and Bootstrap for seamless booking experiences.</li>
+                    <li>Built responsive Angular interfaces with TypeScript and Bootstrap for seamless booking.</li>
                     <li>Designed efficient API contracts between backend and frontend to reduce payloads and latency.</li>
                   </ul>
-                </li>
-                <li>
-                  <strong>Ledger Chimp – Financial Management Platform</strong>
+                </div>
+                <div class="tl-sub">
+                  <h4>Ledger Chimp — financial management platform</h4>
                   <ul>
                     <li>Developed scalable APIs and microservices using Java/Spring Boot for high-volume transactions.</li>
-                    <li>Implemented SOLID-aligned RESTful APIs and optimized Azure SQL Server/MySQL with indexing and stored procedures to cut query latency.</li>
+                    <li>Implemented SOLID-aligned REST APIs and optimized Azure SQL Server/MySQL with indexing and stored procedures to cut query latency.</li>
                     <li>Delivered Angular frontends and JUnit tests (80% coverage) to improve reliability and user experience.</li>
                   </ul>
-                </li>
-              </ul>
+                </div>
+              </article>
             </div>
           </div>
         </div>
-    
+
+        <div class="tab-panel" id="panel-edu" role="tabpanel" aria-labelledby="tab-edu" hidden>
+          <div class="timeline">
+            <div class="tl-item">
+              <article class="card tl-card">
+                <div class="tl-top">
+                  <h3>BICT (Hons) — Bachelor of Information &amp; Communication Technology</h3>
+                  <span class="chip chip-accent">2020 – 2024</span>
+                </div>
+                <div class="tl-org"><span><i class="bi bi-bank"></i> University of Ruhuna, Sri Lanka</span><span><i class="bi bi-award"></i> GPA 3.20 / 4.00</span></div>
+                <ul>
+                  <li>Four-year professional program covering software engineering, web development, networking and applied ICT.</li>
+                  <li>Emphasis on Java, software architecture, databases and full-stack web projects.</li>
+                  <li>Completed industrial training and research projects to apply theory in real-world settings.</li>
+                </ul>
+              </article>
+            </div>
+            <div class="tl-item">
+              <article class="card tl-card">
+                <div class="tl-top">
+                  <h3>GCE Advanced Level</h3>
+                  <span class="chip">2018</span>
+                </div>
+                <div class="tl-org"><span><i class="bi bi-bank"></i> Lumbini College, Colombo 05</span></div>
+                <p>Passed with 2 B grades and 1 C grade — a solid foundation for my studies in technology.</p>
+              </article>
+            </div>
+            <div class="tl-item">
+              <article class="card tl-card">
+                <div class="tl-top">
+                  <h3>GCE Ordinary Level</h3>
+                  <span class="chip">2015</span>
+                </div>
+                <div class="tl-org"><span><i class="bi bi-bank"></i> WP / Ho / Homagama Maha Vidyalaya</span></div>
+                <p>Passed with 5 A, 2 B, 1 C and 1 S grades.</p>
+              </article>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-    
-    <section id="services" class="services">
+
+    <!-- ================= Certifications & activities ================= -->
+    <section id="certs">
       <div class="container">
-
-        <div class="section-title">
-          <span>My Services</span>
-          <h2>My Services</h2>
+        <div class="section-head reveal">
+          <span class="eyebrow">Certifications &amp; activities</span>
+          <h2>Beyond the code</h2>
+          <p>Courses I've completed and the communities I've been part of.</p>
         </div>
 
-        <div class="row">
-          <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-            <div class="icon-box">
-              <div class="icon"><i class="bi bi-code-square"></i></div>
-              <h4 class="title"><a href="">🚀 Web Application Developer</a></h4>
-              <p class="description">I'm, a passionate web application developer with a focus on creating robust and scalable solutions. My expertise lies in leveraging the power of Spring Boot and Angular to craft high-performance and user-friendly web applications.</p>
-              <br>
-              <div class="text-center"><a href="https://www.fiverr.com/s/xYdXD4" class="hire-button">Hire Me</a></div>
+        <div class="cert-grid">
+          <article class="card card-hover cert-card reveal">
+            <div class="cert-icon"><i class="bi bi-shield-check"></i></div>
+            <div>
+              <span class="cert-year">2022</span>
+              <h3>Introduction to Cybersecurity</h3>
+              <p>CISCO Networking Academy</p>
             </div>
-          </div>
-
-        <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-          <div class="icon-box">
-            <div class="icon"><i class="bi bi-file-code-fill"></i></div>
-            <h4 class="title"><a href="">🌟 Front-End Developer </a></h4>
-            <p class="description">I'm, a passionate front-end developer with a keen eye for crafting engaging and responsive user interfaces. My expertise lies in harnessing the power of Angular, HTML, JavaScript, CSS, and Bootstrap to bring digital experiences to life.</p>
-            <br>
-            <div class="text-center"><a href="https://www.fiverr.com/s/xYdXD4" class="hire-button">Hire Me</a></div>
-          </div>
+          </article>
+          <article class="card card-hover cert-card reveal">
+            <div class="cert-icon"><i class="bi bi-code-slash"></i></div>
+            <div>
+              <span class="cert-year">2024</span>
+              <h3>Python for Beginners</h3>
+              <p>University of Moratuwa</p>
+            </div>
+          </article>
+          <article class="card card-hover cert-card reveal">
+            <div class="cert-icon"><i class="bi bi-trophy"></i></div>
+            <div>
+              <span class="cert-year">2024</span>
+              <h3>INSURGEX 1.0 — Participant</h3>
+              <p>Faculty of Science, University of Ruhuna</p>
+            </div>
+          </article>
+          <article class="card card-hover cert-card reveal">
+            <div class="cert-icon"><i class="bi bi-people"></i></div>
+            <div>
+              <span class="cert-year">2022 – 2024</span>
+              <h3>ICT Society</h3>
+              <p>Junior Treasurer (2023–24) · Committee Member (2022–23)</p>
+            </div>
+          </article>
+          <article class="card card-hover cert-card reveal">
+            <div class="cert-icon"><i class="bi bi-award"></i></div>
+            <div>
+              <span class="cert-year">2022 – 2024</span>
+              <h3>Faculty Badminton Team</h3>
+              <p>Faculty of Technology, University of Ruhuna</p>
+            </div>
+          </article>
+          <article class="card card-hover cert-card reveal">
+            <div class="cert-icon"><i class="bi bi-translate"></i></div>
+            <div>
+              <span class="cert-year">Languages</span>
+              <h3>English &amp; Sinhala</h3>
+              <p>Sinhala is my mother tongue</p>
+            </div>
+          </article>
         </div>
-        <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-          <div class="icon-box">
-            <div class="icon"><i class="bi bi-code-square"></i></div>
-            <h4 class="title"><a href="">🌐 Backend Developer</a></h4>
-            <p class="description">I'm, a seasoned backend developer specializing in building robust and scalable solutions using the power of Spring Boot and Java.</p>
-            <br>
-            <div class="text-center"><a href="https://www.fiverr.com/s/xYdXD4" class="hire-button">Hire Me</a></div>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
-          <div class="icon-box">
-            <div class="icon"><i class="bi bi-code-square"></i></div>
-            <h4 class="title"><a href="">🔍 Computer Science Assingment Helper</a></h4>
-            <p class="description">I'm, a dedicated computer science student with a passion for unraveling the complexities of the digital world. My journey in computer science has equipped me with a strong foundation in various key areas, and I thrive on the challenge of turning abstract concepts into tangible solutions.</p>
-            <br>
-            <div class="text-center"><a href="https://www.fiverr.com/s/j4vyyZ" class="hire-button">Hire Me</a></div>
-          </div>
-        </div>
-
-        </div>
-
       </div>
     </section>
 
-    <section id="testimonials" class="testimonials">
-      <div class="container position-relative">
+    <!-- ================= Projects ================= -->
+    <section id="projects" class="section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Key projects</span>
+          <h2>Things I've built</h2>
+          <p>Filter by type or search by name and technology. Click an image to enlarge it.</p>
+        </div>
 
-        <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="100">
-          <div class="swiper-wrapper">
+        <div class="project-tools reveal">
+          <div class="filter-group" role="group" aria-label="Filter projects">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web apps</button>
+            <button class="filter-btn" type="button" data-filter="desktop" aria-pressed="false">Desktop apps</button>
+          </div>
+          <label class="search-box">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" id="project-search" placeholder="Search projects…" aria-label="Search projects">
+          </label>
+        </div>
 
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/Chathuranga_sir.jpg" class="testimonial-img" alt="">
+        <div class="projects-grid" id="projects-grid">
+          <article class="card card-hover project-card reveal" data-type="desktop">
+            <button class="project-thumb" type="button" data-full="assets/img/portfolio/RMI-ChatApp.jpg" aria-label="Enlarge RMI Chat Application screenshot"><img src="assets/img/portfolio/RMI-ChatApp.jpg" alt="RMI Chat Application screenshot" loading="lazy"><span class="zoom"><i class="bi bi-arrows-fullscreen"></i></span></button>
+            <div class="project-body">
+              <span class="project-type">Desktop</span>
+              <h3>RMI Chat Application</h3>
+              <div class="chip-row"><span class="chip">Java</span><span class="chip">Hibernate</span><span class="chip">Swing</span></div>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/KBChanukaJ/ChatApp" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code</a>
+            </div>
+          </article>
+
+          <article class="card card-hover project-card reveal" data-type="web">
+            <button class="project-thumb" type="button" data-full="assets/img/portfolio/Clara.jpg" aria-label="Enlarge Clara Clothing screenshot"><img src="assets/img/portfolio/Clara.jpg" alt="Clara Clothing screenshot" loading="lazy"><span class="zoom"><i class="bi bi-arrows-fullscreen"></i></span></button>
+            <div class="project-body">
+              <span class="project-type">Web</span>
+              <h3>Clara Clothing</h3>
+              <div class="chip-row"><span class="chip">PHP</span><span class="chip">Blade</span><span class="chip">CSS</span></div>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/KBChanukaJ/Clothing-Management-application" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code</a>
+            </div>
+          </article>
+
+          <article class="card card-hover project-card reveal" data-type="desktop">
+            <button class="project-thumb" type="button" data-full="assets/img/portfolio/Tecmis.jpg" aria-label="Enlarge TECMIS screenshot"><img src="assets/img/portfolio/Tecmis.jpg" alt="TECMIS screenshot" loading="lazy"><span class="zoom"><i class="bi bi-arrows-fullscreen"></i></span></button>
+            <div class="project-body">
+              <span class="project-type">Desktop</span>
+              <h3>TECMIS</h3>
+              <div class="chip-row"><span class="chip">Java</span><span class="chip">Swing</span></div>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/KBChanukaJ/TECMIS" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code</a>
+            </div>
+          </article>
+
+          <article class="card card-hover project-card reveal" data-type="web">
+            <button class="project-thumb" type="button" data-full="assets/img/portfolio/musixcom.png" aria-label="Enlarge Musixcom.lk screenshot"><img src="assets/img/portfolio/musixcom.png" alt="Musixcom.lk screenshot" loading="lazy"><span class="zoom"><i class="bi bi-arrows-fullscreen"></i></span></button>
+            <div class="project-body">
+              <span class="project-type">Web</span>
+              <h3>Musixcom.lk</h3>
+              <div class="chip-row"><span class="chip">PHP</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/KBChanukaJ/EComWeb_Musix.lk" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code</a>
+            </div>
+          </article>
+
+          <article class="card card-hover project-card reveal" data-type="web">
+            <button class="project-thumb" type="button" data-full="assets/img/portfolio/Monara.jpg" aria-label="Enlarge Monara Creation screenshot"><img src="assets/img/portfolio/Monara.jpg" alt="Monara Creation screenshot" loading="lazy"><span class="zoom"><i class="bi bi-arrows-fullscreen"></i></span></button>
+            <div class="project-body">
+              <span class="project-type">Web · Front end</span>
+              <h3>Monara Creation — Front End</h3>
+              <div class="chip-row"><span class="chip">Angular</span></div>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/KBChanukaJ/Inventory-Management" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code</a>
+            </div>
+          </article>
+
+          <article class="card card-hover project-card reveal" data-type="web">
+            <button class="project-thumb" type="button" data-full="assets/img/portfolio/Monara.jpg" aria-label="Enlarge Monara Creation screenshot"><img src="assets/img/portfolio/Monara.jpg" alt="Monara Creation screenshot" loading="lazy"><span class="zoom"><i class="bi bi-arrows-fullscreen"></i></span></button>
+            <div class="project-body">
+              <span class="project-type">Web · Back end</span>
+              <h3>Monara Creation — Back End</h3>
+              <div class="chip-row"><span class="chip">Spring</span><span class="chip">MySQL</span></div>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/KBChanukaJ/Inventory_Management-Back_End-" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code</a>
+            </div>
+          </article>
+
+          <article class="card card-hover project-card reveal" data-type="web">
+            <button class="project-thumb" type="button" data-full="assets/img/portfolio/HMS.jpg" aria-label="Enlarge Hostel Management System screenshot"><img src="assets/img/portfolio/HMS.jpg" alt="Hostel Management System screenshot" loading="lazy"><span class="zoom"><i class="bi bi-arrows-fullscreen"></i></span></button>
+            <div class="project-body">
+              <span class="project-type">Web · Back end</span>
+              <h3>Hostel Management System — Back End</h3>
+              <div class="chip-row"><span class="chip">Spring</span><span class="chip">MySQL</span><span class="chip">Advanced DB</span></div>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Prabha-99/Hostal_Management_Backend" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code</a>
+            </div>
+          </article>
+
+          <article class="card card-hover project-card reveal" data-type="web">
+            <button class="project-thumb" type="button" data-full="assets/img/portfolio/HMS.jpg" aria-label="Enlarge Hostel Management System screenshot"><img src="assets/img/portfolio/HMS.jpg" alt="Hostel Management System screenshot" loading="lazy"><span class="zoom"><i class="bi bi-arrows-fullscreen"></i></span></button>
+            <div class="project-body">
+              <span class="project-type">Web · Front end</span>
+              <h3>Hostel Management System — Front End</h3>
+              <div class="chip-row"><span class="chip">Angular</span></div>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Prabha-99/Hostal_Management_Frontend" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code</a>
+            </div>
+          </article>
+        </div>
+        <p class="empty-state" id="projects-empty" hidden>No projects match your search.</p>
+      </div>
+    </section>
+
+    <!-- ================= Live from GitHub ================= -->
+    <section id="github">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Live from GitHub</span>
+          <h2>What I'm working on</h2>
+          <p>My most recently updated public repositories, loaded live from GitHub.</p>
+        </div>
+
+        <div class="gh-profile reveal" id="gh-profile" hidden></div>
+        <div class="gh-grid" id="gh-grid" aria-live="polite">
+          <div class="card gh-card gh-skeleton"></div>
+          <div class="card gh-card gh-skeleton"></div>
+          <div class="card gh-card gh-skeleton"></div>
+        </div>
+        <p class="gh-more reveal"><a class="btn btn-ghost" href="https://github.com/KBChanukaJ?tab=repositories" target="_blank" rel="noopener"><i class="bi bi-github"></i> See all repositories</a></p>
+      </div>
+    </section>
+
+    <!-- ================= Services ================= -->
+    <section id="services" class="section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Services</span>
+          <h2>How I can help</h2>
+          <p>Available for freelance work through Fiverr or directly by email.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="card card-hover service-card reveal">
+            <div class="skill-icon"><i class="bi bi-code-square"></i></div>
+            <h3>Web Application Development</h3>
+            <p>Robust, scalable web apps built with Spring Boot and Angular — high-performance and user-friendly.</p>
+            <a href="https://www.fiverr.com/s/xYdXD4" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Hire me <i class="bi bi-arrow-right"></i></a>
+          </article>
+          <article class="card card-hover service-card reveal">
+            <div class="skill-icon"><i class="bi bi-palette"></i></div>
+            <h3>Front-End Development</h3>
+            <p>Engaging, responsive interfaces with Angular, HTML, JavaScript, CSS and Bootstrap.</p>
+            <a href="https://www.fiverr.com/s/xYdXD4" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Hire me <i class="bi bi-arrow-right"></i></a>
+          </article>
+          <article class="card card-hover service-card reveal">
+            <div class="skill-icon"><i class="bi bi-hdd-stack"></i></div>
+            <h3>Backend Development</h3>
+            <p>Secure APIs and microservices using Java and Spring Boot, with tuned databases.</p>
+            <a href="https://www.fiverr.com/s/xYdXD4" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Hire me <i class="bi bi-arrow-right"></i></a>
+          </article>
+          <article class="card card-hover service-card reveal">
+            <div class="skill-icon"><i class="bi bi-journal-code"></i></div>
+            <h3>CS Assignment Help</h3>
+            <p>Guidance on computer science concepts — turning abstract ideas into working solutions.</p>
+            <a href="https://www.fiverr.com/s/j4vyyZ" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Hire me <i class="bi bi-arrow-right"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Recommendations ================= -->
+    <section id="recommendations">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Recommendations</span>
+          <h2>What people say</h2>
+        </div>
+
+        <div class="testi-grid">
+          <article class="card testi-card reveal">
+            <span class="quote-mark" aria-hidden="true"><i class="bi bi-quote"></i></span>
+            <div class="testi-person">
+              <img src="assets/img/testimonials/Chathuranga_sir.jpg" alt="" loading="lazy">
+              <div>
                 <h3>Mr. Chathuranga Adhikari</h3>
-                <h4>Lecturer (Temporary) - Faculty of Technology , University of Ruhuna</h4>
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  <strong>It is my honor to recommend Mr. Chanuka Jayashan </strong> is one of the talented students in the Department of ICT, Faculty of Technology, University of Ruhuna. As a lecturer in the Department of Multidisciplinary Studies, Faculty of Technology, University of Ruhuna, I have taught some course modules for him during his second year at the University of Ruhuna. Mr. Chanuka continues to impress me with his passion for knowledge, dedication to work and the love of helping others. Mr. Chanuka was a quick learner. In addition, he is a valuable resource in group projects and he is a trustworthy, reliable, good-humored student and friend who supports others including different cultural students in and out of the classroom. With his background and knowledge in Technology, Soft skills, English, I am confident Mr. Chanuka will make an excellent addition to the IT industry including any company or academic institution.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
+                <small>Lecturer (Temporary), Faculty of Technology, University of Ruhuna</small>
               </div>
             </div>
+            <p class="testi-text clamped"><strong>It is my honor to recommend Mr. Chanuka Jayashan,</strong> one of the talented students in the Department of ICT, Faculty of Technology, University of Ruhuna. As a lecturer in the Department of Multidisciplinary Studies, I taught some course modules for him during his second year. Mr. Chanuka continues to impress me with his passion for knowledge, dedication to work and the love of helping others. He was a quick learner. In addition, he is a valuable resource in group projects and he is a trustworthy, reliable, good-humored student and friend who supports others, including students from different cultures, in and out of the classroom. With his background and knowledge in technology, soft skills and English, I am confident Mr. Chanuka will make an excellent addition to the IT industry, including any company or academic institution.</p>
+            <button class="link-btn read-more" type="button" aria-expanded="false">Read more</button>
+          </article>
 
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <img src="assets/img/testimonials/girl_profile.png" class="testimonial-img" alt="">
+          <article class="card testi-card reveal">
+            <span class="quote-mark" aria-hidden="true"><i class="bi bi-quote"></i></span>
+            <div class="testi-person">
+              <img src="assets/img/testimonials/girl_profile.png" alt="" loading="lazy">
+              <div>
                 <h3>Ms. Senani Rajapakshe</h3>
-                <h4>Manager - People's Bank Gangodavila (2019 - 2020)</h4>
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  <strong>It's my absolute pleasure to recommend K.B.C.Jayshan.</strong> I thoroughly enjoyed my time working with him, and came to know him as a truly valuable asset to our team. He is honest, dependable, and incredibly hardworking. His knowledge was a huge advantage to our entire office.Along with his undeniable talent, Chanuka has always been an absolute joy to work with.He is a true team player, and always fosters positive discussions and brings the best out of other employees. Without a doubt, I confidently recommend Chanuka as a dedicated and knowledgeable employee and an all-around great person.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
+                <small>Manager, People's Bank Gangodawila (2019 – 2020)</small>
               </div>
             </div>
-
-            
-
-          </div>
-          <div class="swiper-pagination"></div>
+            <p class="testi-text clamped"><strong>It's my absolute pleasure to recommend K.B.C. Jayashan.</strong> I thoroughly enjoyed my time working with him, and came to know him as a truly valuable asset to our team. He is honest, dependable and incredibly hardworking. His knowledge was a huge advantage to our entire office. Along with his undeniable talent, Chanuka has always been an absolute joy to work with. He is a true team player, and always fosters positive discussions and brings the best out of other employees. Without a doubt, I confidently recommend Chanuka as a dedicated and knowledgeable employee and an all-around great person.</p>
+            <button class="link-btn read-more" type="button" aria-expanded="false">Read more</button>
+          </article>
         </div>
-
       </div>
     </section>
 
-    <section id="portfolio" class="portfolio">
+    <!-- ================= Contact ================= -->
+    <section id="contact" class="section-alt">
       <div class="container">
-
-        <div class="section-title">
-          <span>Key Projects</span>
-          <h2>Key Projects</h2>
+        <div class="section-head reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Let's work together</h2>
+          <p>I'm always open to new opportunities and collaborations. Pick whatever is easiest for you.</p>
         </div>
 
-        <ul id="portfolio-flters" class="d-flex justify-content-center">
-          <li data-filter="*" class="filter-active">All</li>
-          <li data-filter=".filter-card">Desktop Application</li>
-          <li data-filter=".filter-web">Web Application</li>
-        </ul>
-
-        <div class="row portfolio-container">
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-img"><img src="assets/img/portfolio/RMI-ChatApp.jpg" class="img-fluid" alt=""></div>
-            <div class="portfolio-info">
-              <h4>RMI Chat Application</h4>
-              <p>Technologies - Java / Hibernate / Swing</p>
-              <a href="assets/img/portfolio/RMI-ChatApp.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="RMI Chat Application"><i class="bx bx-plus"></i></a>
-              <a href="https://github.com/KBChanukaJ/ChatApp.git" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="card contact-item reveal">
+              <div class="fact-icon"><i class="bi bi-clock"></i></div>
+              <div><small>Local time · Colombo (GMT+5:30)</small><span class="clock-time" id="local-time">--:--</span><span class="avail" id="avail"></span></div>
+            </div>
+            <div class="card contact-item reveal">
+              <div class="fact-icon"><i class="bi bi-envelope"></i></div>
+              <div><small>Email</small><a href="mailto:buddhichanuka@gmail.com">buddhichanuka@gmail.com</a></div>
+              <button class="copy-btn" type="button" data-copy="buddhichanuka@gmail.com" aria-label="Copy email address"><i class="bi bi-clipboard"></i></button>
+            </div>
+            <div class="card contact-item reveal">
+              <div class="fact-icon"><i class="bi bi-telephone"></i></div>
+              <div><small>Phone</small><a href="tel:+94779134741">+94 77 913 4741</a></div>
+              <button class="copy-btn" type="button" data-copy="+94779134741" aria-label="Copy phone number"><i class="bi bi-clipboard"></i></button>
+            </div>
+            <div class="card contact-item reveal">
+              <div class="fact-icon"><i class="bi bi-whatsapp"></i></div>
+              <div><small>WhatsApp</small><a href="https://wa.me/94711866883" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+            </div>
+            <div class="card contact-item reveal">
+              <div class="fact-icon"><i class="bi bi-linkedin"></i></div>
+              <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/buddhi-chanuka-jayashan-b0aa57194/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-img"><img src="assets/img/portfolio/Clara.jpg" class="img-fluid" alt=""></div>
-            <div class="portfolio-info">
-              <h4>Clara Clothing</h4>
-              <p>Technologies - PHP / Blade / CSS</p>
-              <a href="assets/img/portfolio/Clara.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Clara Clothing"><i class="bx bx-plus"></i></a>
-              <a href="https://github.com/KBChanukaJ/Clothing-Management-application.git" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
+          <form class="card contact-form reveal" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="cf-name">Your name</label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" required>
+                <span class="error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="cf-email">Your email</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" required>
+                <span class="error" aria-live="polite"></span>
+              </div>
             </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-img"><img src="assets/img/portfolio/Tecmis.jpg" class="img-fluid" alt=""></div>
-            <div class="portfolio-info">
-              <h4>TECMIS</h4>
-              <p>Technologies - Java / Swing</p>
-              <a href="assets/img/portfolio/Tecmis.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="TECMIS"><i class="bx bx-plus"></i></a>
-              <a href="https://github.com/KBChanukaJ/TECMIS.git" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
+            <div class="field">
+              <label for="cf-subject">Subject</label>
+              <input id="cf-subject" name="subject" type="text" placeholder="Project enquiry, job opportunity…">
+              <span class="error"></span>
             </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-img"><img src="assets/img/portfolio/musixcom.png" class="img-fluid" alt=""></div>
-            <div class="portfolio-info">
-              <h4>Musixcom.lk</h4>
-              <p>Technologies - PHP / CSS / JavaScript</p>
-              <a href="assets/img/portfolio/musixcom.png" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Musixcom.lk"><i class="bx bx-plus"></i></a>
-              <a href="https://github.com/KBChanukaJ/EComWeb_Musix.lk.git" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
+            <div class="field">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="6" required></textarea>
+              <span class="error" aria-live="polite"></span>
             </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-img"><img src="assets/img/portfolio/Monara.jpg" class="img-fluid" alt=""></div>
-            <div class="portfolio-info">
-              <h4>Monara Creation - Front End</h4>
-              <p>Technologies - Angular</p>
-              <a href="assets/img/portfolio/Monara.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Monara Creation - Front End"><i class="bx bx-plus"></i></a>
-              <a href="https://github.com/KBChanukaJ/Inventory-Management.git" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-          
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-img"><img src="assets/img/portfolio/Monara.jpg" class="img-fluid" alt=""></div>
-            <div class="portfolio-info">
-              <h4>Monara Creation - Back End</h4>
-              <p>Technologies - Spring / MySQL</p>
-              <a href="assets/img/portfolio/Monara.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Monara Creation - Back End"><i class="bx bx-plus"></i></a>
-              <a href="https://github.com/KBChanukaJ/Inventory_Management-Back_End-.git" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-img"><img src="assets/img/portfolio/HMS.jpg" class="img-fluid" alt=""></div>
-            <div class="portfolio-info">
-              <h4>Hostal Management System - Back End</h4>
-              <p>Technologies - Spring / MySQL (Advance Technologies)</p>
-              <a href="assets/img/portfolio/HMS.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Monara Creation - Back End"><i class="bx bx-plus"></i></a>
-              <a href="https://github.com/Prabha-99/Hostal_Management_Backend" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-img"><img src="assets/img/portfolio/HMS.jpg" class="img-fluid" alt=""></div>
-            <div class="portfolio-info">
-              <h4>Hostal Management System - Front End</h4>
-              <p>Technologies - Spring / MySQL</p>
-              <a href="assets/img/portfolio/HMS.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link" title="Monara Creation - Back End"><i class="bx bx-plus"></i></a>
-              <a href="https://github.com/Prabha-99/Hostal_Management_Frontend" class="details-link" title="More Details"><i class="bx bx-link"></i></a>
-            </div>
-          </div>
-          
-
+            <button class="btn btn-primary" type="submit"><i class="bi bi-send"></i> Send message</button>
+            <p class="form-note"><i class="bi bi-info-circle"></i> This opens your email app with your message ready to send.</p>
+          </form>
         </div>
-
       </div>
     </section>
-
-    <section id="contact" class="contact">
-      <div class="container">
-
-        <div class="section-title">
-          <span>Contact Me</span>
-          <h2>Contact Me</h2>
-          <p>Let's connect and discuss how we can work together. I'm always open to new opportunities and collaborations!</p>
-        </div>
-
-        <div class="row">
-
-          <div class="col-lg-6">
-
-            <div class="row">
-              <div class="col-md-12">
-                <div class="info-box">
-                  <i class="bx bx-share-alt"></i>
-                  <h3>Social Profiles</h3>
-                  <div class="social-links">
-                    <a href="https://twitter.com/buddhi_chanuka" target="_blank" class="twitter"><i class="bi bi-twitter"></i></a>
-                    <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
-                    <a href="https://wa.me/+94711866883" class="Whatsapp" target="_blank"><i class="bi bi-whatsapp"></i></a>
-                    <a href="https://www.instagram.com/chanukaj49/" class="Instagram" target="_blank"><i class="bi bi-instagram"></i></a>
-                    <a href="https://www.linkedin.com/in/buddhi-chanuka-jayashan-b0aa57194/" class="linkedin" target="_blank"><i class="bi bi-linkedin"></i></a>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="info-box mt-4">
-                  <i class="bx bx-envelope"></i>
-                  <h3>Email Me</h3>
-                  <p>buddhichanuka@gmail.com</p>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="info-box mt-4">
-                  <i class="bx bx-phone-call"></i>
-                  <h3>Call Me</h3>
-                  <p>+94 77 91 34 741</p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-          <div class="col-lg-6">
-            <form id="contact-form" role="form" class="php-email-form" action="send-email.php" method="POST">
-                <div class="row">
-                    <div class="col-md-6 form-group">
-                        <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required>
-                    </div>
-                    <div class="col-md-6 form-group mt-3 mt-md-0">
-                        <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required>
-                    </div>
-                </div>
-                <div class="form-group mt-3">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required></textarea>
-                </div>
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_template" value="table">
-                <div class="my-3">
-                    <div class="loading">Loading</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Your message has been sent. Thank you!</div>
-                </div>
-                <div class="text-center">
-                    <button type="submit">Send Message</button>
-                </div>
-            </form>
-        </div>
-        
-        
-        </div>
-
-      </div>
-    </section>
-
   </main>
 
-  <footer id="footer">
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
     <div class="container">
-      <h3>Chanuka Jayashan</h3>
-      <p>" The function of good software is to make the complex appear to be simple. "</p>
-      <div class="social-links">
-        <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a>
-        <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>
-        <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>
-        <a href="#" class="google-plus"><i class="bx bxl-skype"></i></a>
-        <a href="#" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+      <div class="footer-inner">
+        <div>
+          <a href="#hero" class="brand"><span class="brand-mark">CJ</span><span>Chanuka Jayashan</span></a>
+          <p class="footer-quote">“The function of good software is to make the complex appear to be simple.”</p>
+        </div>
+        <div class="social-row">
+          <a href="https://github.com/KBChanukaJ" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/in/buddhi-chanuka-jayashan-b0aa57194/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://twitter.com/buddhi_chanuka" target="_blank" rel="noopener" aria-label="X / Twitter"><i class="bi bi-twitter"></i></a>
+          <a href="https://www.instagram.com/chanukaj49/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        </div>
       </div>
-      <div class="copyright">
-        &copy; Copyright <strong><span>Chanuka</span></strong>. All Rights Reserved
-      </div>
-      <div class="credits">
-        Designed by, <p> Chanuka </p>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Chanuka Jayashan. All rights reserved.</span>
+        <span class="footer-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-share><i class="bi bi-share"></i> Share</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-open-palette><i class="bi bi-command"></i> Commands</button>
+          <span>Designed &amp; built by Chanuka</span>
+        </span>
       </div>
     </div>
   </footer>
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#hero" class="back-to-top" id="back-to-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
 
-  <!-- Chatbot Widget -->
-  <div id="chatbot-container">
-    <div id="chatbot-window" class="chatbot-hidden">
-      <div class="chatbot-header">
-        <h4>Ask Me Anything</h4>
-        <button id="chatbot-close" class="chatbot-close-btn">
-          <i class="bi bi-x-lg"></i>
-        </button>
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Project image">
+    <button class="lb-close" type="button" aria-label="Close image"><i class="bi bi-x-lg"></i></button>
+    <figure style="margin:0"><img id="lightbox-img" src="" alt=""><figcaption id="lightbox-cap"></figcaption></figure>
+  </dialog>
+
+  <!-- Chatbot -->
+  <div class="chat-window card" id="chat-window" role="dialog" aria-label="Ask me anything" hidden>
+    <div class="chat-head">
+      <img class="chat-avatar" src="assets/img/profile.jpg" alt="">
+      <div>
+        <h3>Ask me anything</h3>
+        <small>Usually replies instantly</small>
       </div>
-      <div id="chatbot-messages" class="chatbot-messages">
-        <div class="chatbot-message bot-message">
-          <div class="message-content">
-            <p>Hello! 👋 I'm here to help you learn about Chanuka. Ask me about:</p>
-            <p>• Personal info (name, contact, location)<br>• Skills & technologies<br>• Work experience<br>• Education & qualifications<br>• Projects & portfolio<br>• Certifications & achievements<br>• Services & availability<br>• References</p>
-            <p>What would you like to know?</p>
-          </div>
-        </div>
-      </div>
-      <div class="chatbot-input-container">
-        <input type="text" id="chatbot-input" placeholder="Type your question here..." autocomplete="off">
-        <button id="chatbot-send" class="chatbot-send-btn">
-          <i class="bi bi-send-fill"></i>
-        </button>
-      </div>
+      <button class="icon-btn" id="chat-close" type="button" aria-label="Close chat"><i class="bi bi-x-lg"></i></button>
     </div>
-    <button id="chatbot-toggle" class="chatbot-toggle-btn">
-      <i class="bi bi-chat-dots-fill"></i>
-    </button>
+    <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+    <div class="chat-suggest" id="chat-suggest">
+      <button type="button">Skills</button>
+      <button type="button">Current job</button>
+      <button type="button">Projects</button>
+      <button type="button">Education</button>
+      <button type="button">Why hire you?</button>
+    </div>
+    <form class="chat-input" id="chat-form">
+      <input type="text" id="chat-input" placeholder="Type your question…" autocomplete="off" aria-label="Your question">
+      <button type="submit" aria-label="Send"><i class="bi bi-send-fill"></i></button>
+    </form>
   </div>
+  <button class="chat-toggle" id="chat-toggle" type="button" aria-label="Open chat" aria-expanded="false" aria-controls="chat-window">
+    <i class="bi bi-chat-dots-fill"></i>
+  </button>
 
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/main.js"></script>
-
-  <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/validate.js/0.13.1/validate.min.js"></script>
-
-<script>
-window.onload = function() {
-  const descriptions = [
-    "FullStack Developer.",
-    "Frontend Developer.",
-    "Java Developer.",
-    "Backend Developer."
-  ];
-
-  const descriptionElement = document.getElementById('role');
-  const iamElement = document.getElementById('i-am');
-  let index = 0;
-  let currentText = '';
-  let currentChar = 0;
-
-  function typeText() {
-    const description = descriptions[index];
-    currentText = description;
-    currentChar = 0;
-    descriptionElement.textContent = '';
-    typeCharacter();
-  }
-
-  function typeCharacter() {
-    if (currentChar < currentText.length) {
-      descriptionElement.textContent += currentText.charAt(currentChar);
-      currentChar++;
-      setTimeout(typeCharacter, 100); 
-    } else {
-      setTimeout(() => {
-        descriptionElement.textContent = '';
-        index = (index + 1) % descriptions.length;
-        typeText(); 
-      }, 1000);
-    }
-  }
-
-  function moveIam() {
-    iamElement.classList.add("move");
-    setTimeout(() => {
-      iamElement.classList.remove("move");
-    }, 3000);
-  }
-
-
-  typeText();
-  moveIam();
-  setInterval(moveIam, 4000); 
-};
-
-// Dark Mode Toggle and Flashlight Cursor
-(function() {
-  const themeToggle = document.getElementById('theme-toggle');
-  const themeIcon = document.getElementById('theme-icon');
-  const body = document.body;
-  const heroSection = document.getElementById('hero');
-  const heroContainer = document.getElementById('hero-container');
-  const flashlightCursor = document.getElementById('flashlight-cursor');
-  
-  // Check for saved theme preference or default to light mode
-  const currentTheme = localStorage.getItem('theme') || 'light';
-  if (currentTheme === 'dark') {
-    body.classList.add('dark-mode');
-    themeIcon.classList.remove('bi-sun-fill');
-    themeIcon.classList.add('bi-moon-fill');
-  }
-  
-  // Toggle theme
-  themeToggle.addEventListener('click', () => {
-    body.classList.toggle('dark-mode');
-    const isDarkMode = body.classList.contains('dark-mode');
-    
-    if (isDarkMode) {
-      themeIcon.classList.remove('bi-sun-fill');
-      themeIcon.classList.add('bi-moon-fill');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      themeIcon.classList.remove('bi-moon-fill');
-      themeIcon.classList.add('bi-sun-fill');
-      localStorage.setItem('theme', 'light');
-    }
-  });
-  
-  // Advanced Flashlight cursor effect (only in dark mode and hero section)
-  let isInHero = false;
-  let mouseX = 0;
-  let mouseY = 0;
-  let cursorX = 0;
-  let cursorY = 0;
-  
-  function updateFlashlight(e) {
-    if (!body.classList.contains('dark-mode') || !isInHero) {
-      flashlightCursor.style.display = 'none';
-      return;
-    }
-    
-    const rect = heroContainer.getBoundingClientRect();
-    mouseX = e.clientX - rect.left;
-    mouseY = e.clientY - rect.top;
-  }
-  
-  // Smooth animation using requestAnimationFrame
-  function animateFlashlight() {
-    if (body.classList.contains('dark-mode') && isInHero) {
-      // Smooth interpolation for fluid movement
-      cursorX += (mouseX - cursorX) * 0.15;
-      cursorY += (mouseY - cursorY) * 0.15;
-      
-      flashlightCursor.style.display = 'block';
-      flashlightCursor.style.left = cursorX + 'px';
-      flashlightCursor.style.top = cursorY + 'px';
-    } else {
-      flashlightCursor.style.display = 'none';
-    }
-    
-    requestAnimationFrame(animateFlashlight);
-  }
-  
-  // Start animation loop
-  animateFlashlight();
-  
-  // Track mouse movement
-  heroSection.addEventListener('mousemove', updateFlashlight);
-  
-  // Track when mouse enters/exits hero section
-  heroSection.addEventListener('mouseenter', () => {
-    isInHero = true;
-    if (body.classList.contains('dark-mode')) {
-      flashlightCursor.style.display = 'block';
-    }
-  });
-  
-  heroSection.addEventListener('mouseleave', () => {
-    isInHero = false;
-    flashlightCursor.style.display = 'none';
-  });
-})();
-
-// Chatbot Functionality
-(function() {
-  const chatbotToggle = document.getElementById('chatbot-toggle');
-  const chatbotWindow = document.getElementById('chatbot-window');
-  const chatbotClose = document.getElementById('chatbot-close');
-  const chatbotInput = document.getElementById('chatbot-input');
-  const chatbotSend = document.getElementById('chatbot-send');
-  const chatbotMessages = document.getElementById('chatbot-messages');
-
-  // Knowledge base
-  const knowledgeBase = {
-    name: "My name is Kanaththage Buddhi Chanuka Jayashan, but I go by Chanuka Jayashan.",
-    email: "You can reach me at buddhichanuka@gmail.com",
-    phone: "My phone number is +94 77 913 4741",
-    location: "I'm based in Colombo, Sri Lanka.",
-    age: "I'm 24 years old.",
-    github: "My GitHub username is KBChanukaJ. You can find my projects there!",
-    linkedin: "You can find me on LinkedIn at linkedin.com/in/buddhi-chanuka-jayashan-b0aa57194/",
-    summary: "I'm a Full-Stack Software Engineer with expertise in Java/Spring Boot and frontend development (Angular, TypeScript). I build end-to-end solutions for FinTech applications, from scalable backend microservices to responsive UIs. I combine strong OOP, SOLID principles, and SQL optimization with polished frontend skills.",
-    skills: {
-      backend: "Backend: Spring Boot, Spring Framework, JUnit, Microservices, Java",
-      frontend: "Frontend: Angular, TypeScript, HTML5/CSS3, Bootstrap, Vue.js",
-      database: "Databases: MySQL, Oracle DB",
-      principles: "I follow OOP & Design Principles: SOLID, Design Patterns",
-      tools: "Tools: RESTful APIs, Git, IntelliJ, JWT & RBAC security"
-    },
-    experience: {
-      current: "I'm currently working as an Associate Software Engineer (FinTech) at Central Finance PLC since February 2025. I develop and maintain financial software using Angular and Spring Boot, optimize Oracle DB performance, and collaborate with teams to enhance system reliability.",
-      currentDetails: "At Central Finance PLC, I:\n• Develop and maintain financial software using Angular (Frontend) and Spring Boot (Backend)\n• Implement secure RESTful APIs for high-volume transaction processing with microservices architecture\n• Use JWT-based authentication and role-based access control (RBAC) to protect sensitive financial data\n• Optimize Oracle DB using stored procedures, triggers, functions, and sequences\n• Handle complex financial transactions including double-entry accounting, payment processing, refund workflows, and End-of-Day (EOD) automation\n• Collaborate with cross-functional teams to enhance data integrity and system reliability\n• Mentor junior developers on backend best practices\n• Support UAT and QA testing processes",
-      previous: "Previously, I worked as an Intern Software Engineer at NAVITSA Technologies from June 2024 to February 2025. I worked on projects like MyDent.lk (dental appointment booking) and Ledger Chimp (financial management platform).",
-      previousDetails: "At NAVITSA Technologies, I worked on:\n\n1. MyDent.lk – Web Application for Booking Dental Appointments:\n• Developed Spring Boot REST APIs for appointment scheduling\n• Implemented JWT authentication and MySQL database integration\n• Built Angular frontend with TypeScript and Bootstrap\n• Created responsive interfaces for seamless booking experiences\n• Designed efficient API contracts between backend and frontend\n\n2. Ledger Chimp – Financial Management Platform:\n• Developed scalable APIs and microservices using Java/Spring Boot\n• Handled high-volume transactions with optimized performance\n• Designed RESTful APIs following SOLID principles\n• Optimized Azure SQL Server and MySQL databases\n• Reduced query latency through indexing and stored procedures\n• Implemented unit testing with JUnit, achieving 80% test coverage\n• Built Angular frontends for improved user experience"
-    },
-    education: {
-      university: "I graduated from University of Ruhuna, Sri Lanka with a BICT (Hons) - Bachelor of Information & Communication Technology. My GPA was 3.20/4.00 (2020-2024).",
-      universityDetails: "University of Ruhuna, Sri Lanka (2020-2024)\nDegree: BICT (Hons) - Bachelor of Information & Communication Technology\nGPA: 3.20/4.00\n\nThe BICT program is a four-year professional degree covering computer science, software engineering, networking, and web development. I gained hands-on experience through industrial training and research projects.",
-      alevel: "I completed my GCE Advanced Level at Lumbini College, Colombo 05 in 2018 with Technology Stream (SFT - B, ET - B, ICT - C). Z-Score: 1.487.",
-      olevel: "I completed my GCE Ordinary Level at WP/Ho/Homagama Maha Vidyalaya in 2015 with 5 A grades, 2 B grades, 1 C grade, and 1 S grade."
-    },
-    projects: {
-      inventory: "Web-based Inventory Management System - Built with Spring Boot, Angular, and MySQL. Improved tracking accuracy and efficiency with real-time data updates.",
-      inventoryDetails: "Web-based Inventory Management System (2023, University of Ruhuna)\nTechnologies: Spring Boot, Angular, MySQL\n• Built a comprehensive system for managing inventory\n• Improved tracking accuracy and efficiency\n• Integrated real-time data updates\n• Streamlined inventory checks and minimized stockouts\nGitHub: KBChanukaJ/Inventory-Management",
-      hostel: "Hostel Complaint Management System - Developed with Spring Boot, Angular, and Advanced Database Technologies. Improved response times and implemented automated notifications.",
-      hostelDetails: "Hostel Complaint Management System (2023, University of Ruhuna)\nTechnologies: Spring Boot, Angular, Advanced Database Technologies\n• Developed a complaint tracking system\n• Improved response times and issue resolution\n• Implemented automated notification system for better communication\n• Enhanced overall efficiency\nGitHub: KBChanukaJ/Hostal_Management",
-      theorem: "Automated Theorem Proving for Congruence of Triangle - Used Google Cloud Vision API, Roboflow, OpenCV, and Regular Expression to extract geometric data from images and suggest correct theorems.",
-      theoremDetails: "Automated Theorem Proving for Congruence of Triangle (2023, University of Ruhuna)\nTechnologies: Google Cloud Vision API, Roboflow, OpenCV, Regular Expression, Custom Algorithms\n• Built a web-based tool that extracts geometric data from images\n• Used Google Cloud Vision API and Roboflow for image processing\n• Applied OpenCV to identify shapes\n• Used Regular Expression for extracting and analyzing text from images\n• Suggested correct theorems based on extracted data\n• Streamlined verification process and enhanced accuracy"
-    },
-    certifications: "I have certifications in Introduction to Cybersecurity from CISCO Network Academy (2022) and Python for Beginners from University of Moratuwa (2024).",
-    certificationsDetails: "My certifications include:\n\n1. Introduction to Cybersecurity - CISCO Network Academy (2022)\n2. Python for Beginners - University of Moratuwa (2024)",
-    languages: "I speak English (Intermediate) and Sinhala (Mother tongue).",
-    achievements: "I participated in INSURGEX 1.0 at the Faculty of Science, University of Ruhuna in 2024. I also served as Junior Treasurer for the ICT Society (2023-2024) and Committee Member (2022-2023). Additionally, I was a Team Member of the Faculty Badminton team (2022-2024).",
-    references: "References:\n\n1. Mr. Udith Indrachapa\n   Software Engineer, IFS R&D International (Pvt) Ltd\n   Phone: +94 77 511 1651\n   Email: udith.indrachapa@ifs.com\n\n2. Mr. Harindu De Silva\n   Senior Software Engineer, Rootcode\n   Phone: +94 70 296 4405\n   Email: harindu.desilva@rootcode.io",
-    services: "I offer the following services:\n• Web Application Development (Spring Boot & Angular)\n• Front-End Development (Angular, TypeScript, HTML, CSS, Bootstrap)\n• Backend Development (Spring Boot, Java, Microservices)\n• Computer Science Assignment Help",
-    hobbies: "I enjoy playing badminton and was part of the Faculty Badminton team at University of Ruhuna (2022-2024). I'm also actively involved in ICT Society activities.",
-    availability: "I'm currently working full-time at Central Finance PLC. For freelance projects or consulting, please contact me via email at buddhichanuka@gmail.com.",
-    whyHire: "I bring a unique combination of:\n• Full-stack expertise (Backend + Frontend)\n• FinTech domain experience\n• Strong foundation in OOP, SOLID principles, and design patterns\n• Database optimization skills (MySQL, Oracle)\n• Security implementation (JWT, RBAC)\n• Microservices architecture experience\n• Testing and quality assurance focus\n• Mentoring and collaboration skills"
-  };
-
-  // Response patterns
-  const patterns = [
-    {
-      keywords: ['name', 'who are you', 'your name', 'what is your name'],
-      response: knowledgeBase.name
-    },
-    {
-      keywords: ['email', 'contact email', 'mail', 'e-mail', 'email address'],
-      response: knowledgeBase.email
-    },
-    {
-      keywords: ['phone', 'number', 'contact', 'call', 'mobile', 'telephone'],
-      response: knowledgeBase.phone
-    },
-    {
-      keywords: ['location', 'address', 'where', 'city', 'colombo', 'sri lanka', 'live', 'reside'],
-      response: knowledgeBase.location
-    },
-    {
-      keywords: ['age', 'old', 'how old'],
-      response: knowledgeBase.age
-    },
-    {
-      keywords: ['github', 'repository', 'repos', 'git', 'code'],
-      response: knowledgeBase.github
-    },
-    {
-      keywords: ['linkedin', 'linked in', 'professional', 'network'],
-      response: knowledgeBase.linkedin
-    },
-    {
-      keywords: ['summary', 'about', 'tell me about', 'introduce', 'who is', 'overview'],
-      response: knowledgeBase.summary
-    },
-    {
-      keywords: ['skill', 'technology', 'tech', 'what can you do', 'expertise', 'proficient', 'technologies', 'stack'],
-      response: `My skills include:\n• ${knowledgeBase.skills.backend}\n• ${knowledgeBase.skills.frontend}\n• ${knowledgeBase.skills.database}\n• ${knowledgeBase.skills.principles}\n• ${knowledgeBase.skills.tools}`
-    },
-    {
-      keywords: ['backend', 'server', 'api', 'spring boot', 'java', 'microservices'],
-      response: `${knowledgeBase.skills.backend}\n\nI specialize in building scalable backend systems using Spring Boot, implementing RESTful APIs, and working with microservices architecture. I also have experience with JUnit for testing.`
-    },
-    {
-      keywords: ['frontend', 'angular', 'typescript', 'ui', 'interface', 'user interface'],
-      response: `${knowledgeBase.skills.frontend}\n\nI create responsive and dynamic user interfaces using Angular and TypeScript, with expertise in HTML5, CSS3, and Bootstrap for styling. I also have experience with Vue.js.`
-    },
-    {
-      keywords: ['database', 'mysql', 'oracle', 'sql', 'db'],
-      response: `${knowledgeBase.skills.database}\n\nI work with both MySQL and Oracle databases, optimizing queries, creating stored procedures, triggers, functions, and sequences for better performance.`
-    },
-    {
-      keywords: ['experience', 'work', 'job', 'current', 'employer', 'company', 'position', 'role'],
-      response: knowledgeBase.experience.current
-    },
-    {
-      keywords: ['current job', 'current work', 'central finance', 'what do you do', 'responsibilities', 'duties'],
-      response: knowledgeBase.experience.currentDetails
-    },
-    {
-      keywords: ['previous', 'intern', 'navitsa', 'past', 'internship', 'previous job'],
-      response: knowledgeBase.experience.previous
-    },
-    {
-      keywords: ['navitsa projects', 'internship projects', 'mydent', 'ledger chimp', 'what did you do'],
-      response: knowledgeBase.experience.previousDetails
-    },
-    {
-      keywords: ['education', 'degree', 'university', 'graduate', 'gpa', 'bict', 'studied', 'qualification'],
-      response: `${knowledgeBase.education.university}\n\n${knowledgeBase.education.alevel}`
-    },
-    {
-      keywords: ['university details', 'university of ruhuna', 'bict program', 'degree details'],
-      response: knowledgeBase.education.universityDetails
-    },
-    {
-      keywords: ['a level', 'alevel', 'advanced level', 'lumbini', 'z-score'],
-      response: knowledgeBase.education.alevel
-    },
-    {
-      keywords: ['o level', 'olevel', 'ordinary level', 'ol exam'],
-      response: knowledgeBase.education.olevel
-    },
-    {
-      keywords: ['project', 'portfolio', 'built', 'developed', 'projects', 'work on'],
-      response: `Some of my key projects:\n\n1. ${knowledgeBase.projects.inventory}\n\n2. ${knowledgeBase.projects.hostel}\n\n3. ${knowledgeBase.projects.theorem}`
-    },
-    {
-      keywords: ['inventory', 'inventory management', 'inventory system'],
-      response: knowledgeBase.projects.inventoryDetails
-    },
-    {
-      keywords: ['hostel', 'hostel management', 'complaint', 'complaint system'],
-      response: knowledgeBase.projects.hostelDetails
-    },
-    {
-      keywords: ['theorem', 'triangle', 'opencv', 'image processing', 'geometric'],
-      response: knowledgeBase.projects.theoremDetails
-    },
-    {
-      keywords: ['certification', 'certificate', 'certified', 'certifications'],
-      response: knowledgeBase.certifications
-    },
-    {
-      keywords: ['certification details', 'what certifications', 'cybersecurity', 'python'],
-      response: knowledgeBase.certificationsDetails
-    },
-    {
-      keywords: ['language', 'speak', 'english', 'sinhala', 'languages'],
-      response: knowledgeBase.languages
-    },
-    {
-      keywords: ['achievement', 'achievements', 'awards', 'recognition', 'society', 'badminton'],
-      response: knowledgeBase.achievements
-    },
-    {
-      keywords: ['reference', 'references', 'recommendation', 'recommendations', 'contact person'],
-      response: knowledgeBase.references
-    },
-    {
-      keywords: ['service', 'services', 'what do you offer', 'hire', 'freelance', 'fiverr'],
-      response: knowledgeBase.services
-    },
-    {
-      keywords: ['hobby', 'hobbies', 'interest', 'interests', 'badminton', 'sports'],
-      response: knowledgeBase.hobbies
-    },
-    {
-      keywords: ['available', 'availability', 'hire', 'freelance', 'consulting', 'when available'],
-      response: knowledgeBase.availability
-    },
-    {
-      keywords: ['why hire', 'why should i hire', 'what makes you different', 'strengths', 'advantages'],
-      response: knowledgeBase.whyHire
-    },
-    {
-      keywords: ['fintech', 'financial', 'finance', 'banking'],
-      response: "I have extensive experience in FinTech development. At Central Finance PLC, I work on financial software handling high-volume transactions, double-entry accounting, payment processing, refund workflows, and End-of-Day automation. I ensure security with JWT authentication and RBAC."
-    },
-    {
-      keywords: ['security', 'jwt', 'rbac', 'authentication', 'authorization'],
-      response: "I implement JWT-based authentication and role-based access control (RBAC) to protect sensitive financial data. I ensure secure RESTful APIs and follow security best practices in all my applications."
-    },
-    {
-      keywords: ['testing', 'junit', 'test', 'quality', 'qa', 'coverage'],
-      response: "I implement unit testing with JUnit and have achieved 80% test coverage in my projects. I also support UAT and QA testing processes to ensure software quality and compliance with business requirements."
-    },
-    {
-      keywords: ['mentor', 'mentoring', 'teach', 'junior', 'team'],
-      response: "I mentor junior developers on backend best practices and collaborate with cross-functional teams to enhance data integrity and system reliability. I believe in knowledge sharing and team growth."
-    },
-    {
-      keywords: ['gpa', 'grade', 'grades', 'academic'],
-      response: "My university GPA is 3.20/4.00. I completed my BICT (Hons) degree from University of Ruhuna. In A-Levels, I achieved Technology Stream with SFT - B, ET - B, ICT - C, with a Z-Score of 1.487."
-    },
-    {
-      keywords: ['cv', 'resume', 'download', 'pdf'],
-      response: "You can download my CV from the hero section of this website. Click the download button or scroll to the top and look for the CV download link."
-    },
-    {
-      keywords: ['help', 'what can you tell', 'what do you know', 'questions'],
-      response: "I can tell you about:\n• Personal information (name, contact, location)\n• Skills and technologies\n• Work experience (current and previous)\n• Education and qualifications\n• Projects and portfolio\n• Certifications\n• Achievements and activities\n• Services offered\n• References\n\nJust ask me anything!"
-    }
-  ];
-
-  // Get response function
-  function getResponse(userMessage) {
-    const lowerMessage = userMessage.toLowerCase().trim();
-    
-    // Check for greeting
-    if (lowerMessage.match(/^(hi|hello|hey|greetings|good morning|good afternoon|good evening)/)) {
-      return "Hello! 👋 How can I help you learn about Chanuka today?";
-    }
-    
-    // Check for thanks/bye
-    if (lowerMessage.match(/^(thanks|thank you|bye|goodbye|see you|ttyl)/)) {
-      return "You're welcome! Feel free to ask if you need anything else. Have a great day! 😊";
-    }
-    
-    // Check patterns
-    for (const pattern of patterns) {
-      for (const keyword of pattern.keywords) {
-        if (lowerMessage.includes(keyword)) {
-          return pattern.response;
-        }
-      }
-    }
-    
-    // Default response with suggestions
-    const suggestions = [
-      "Try asking about my skills, experience, education, projects, or contact information.",
-      "I can tell you about my work at Central Finance PLC, my projects, or my technical skills.",
-      "Ask me about my name, email, phone, location, GitHub, or any other details!",
-      "I know about my experience, education, certifications, projects, and more. What would you like to know?"
-    ];
-    const randomSuggestion = suggestions[Math.floor(Math.random() * suggestions.length)];
-    return `I'm not sure about that. ${randomSuggestion} What would you like to know?`;
-  }
-
-  // Add message to chat
-  function addMessage(message, isUser = false) {
-    const messageDiv = document.createElement('div');
-    messageDiv.className = `chatbot-message ${isUser ? 'user-message' : 'bot-message'}`;
-    
-    const contentDiv = document.createElement('div');
-    contentDiv.className = 'message-content';
-    
-    const p = document.createElement('p');
-    p.textContent = message;
-    contentDiv.appendChild(p);
-    
-    messageDiv.appendChild(contentDiv);
-    chatbotMessages.appendChild(messageDiv);
-    
-    // Scroll to bottom
-    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-  }
-
-  // Send message
-  function sendMessage() {
-    const userMessage = chatbotInput.value.trim();
-    if (!userMessage) return;
-    
-    // Add user message
-    addMessage(userMessage, true);
-    chatbotInput.value = '';
-    
-    // Simulate typing delay
-    setTimeout(() => {
-      const response = getResponse(userMessage);
-      addMessage(response, false);
-    }, 500);
-  }
-
-  // Toggle chatbot
-  chatbotToggle.addEventListener('click', () => {
-    chatbotWindow.classList.toggle('chatbot-hidden');
-    chatbotToggle.classList.toggle('active');
-    if (!chatbotWindow.classList.contains('chatbot-hidden')) {
-      chatbotInput.focus();
-    }
-  });
-
-  // Close chatbot
-  chatbotClose.addEventListener('click', () => {
-    chatbotWindow.classList.add('chatbot-hidden');
-    chatbotToggle.classList.remove('active');
-  });
-
-  // Send button click
-  chatbotSend.addEventListener('click', sendMessage);
-
-  // Enter key press
-  chatbotInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-      sendMessage();
-    }
-  });
-})();
-
-</script>
-
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/terminal.js"></script>
+  <script src="assets/js/fx3d.js"></script>
+  <script src="assets/js/extras.js"></script>
+  <script src="assets/js/features.js"></script>
 </body>
 
 </html>
