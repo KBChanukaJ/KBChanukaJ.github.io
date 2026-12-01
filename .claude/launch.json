@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/buddh/AppData/Local/Temp/claude/171fb59b0b5ed285/21619ee0-7516-4c08-8b90-18598900850e/scratchpad/serve.js", "D:/Repo/MY_WEB/KBChanukaJ.github.io/KBChanukaJ.github.io", "5510"],
+      "port": 5510
+    }
+  ]
+}
