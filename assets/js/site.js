@@ -231,9 +231,17 @@
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Sending…';
     setStatus('', '');
+    // The mail service can take a minute or more to answer: keep waiting
+    // (the message usually still arrives), but tell the visitor what's going on.
+    const ctrl = new AbortController();
+    const slowTimer = setTimeout(() => {
+      setStatus('wait', '<i class="bi bi-hourglass-split"></i> Still sending: the mail service is slow right now and this can take up to a couple of minutes. Please keep this page open.');
+    }, 15000);
+    const timer = setTimeout(() => ctrl.abort(), 180000);
     try {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
+        signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           name: name.value.trim(),
@@ -255,8 +263,13 @@
         setStatus('err', `<i class="bi bi-exclamation-triangle"></i> Sorry, the message couldn't be sent. ${reason}${fallback}`);
       }
     } catch (err) {
-      setStatus('err', `<i class="bi bi-wifi-off"></i> Couldn't reach the mail service (are you offline?). ${fallback}`);
+      const why = err.name === 'AbortError'
+        ? 'The mail service didn\'t confirm in time (your message may still arrive).'
+        : 'Couldn\'t reach the mail service.';
+      setStatus('err', `<i class="bi bi-wifi-off"></i> ${why} <a class="form-mailto" href="${mailto}"><i class="bi bi-envelope"></i> Send it from your email app</a> instead, or write to <a href="mailto:${TO}">${TO}</a>.`);
     } finally {
+      clearTimeout(timer);
+      clearTimeout(slowTimer);
       submitBtn.disabled = false;
       submitBtn.innerHTML = '<i class="bi bi-send"></i> Send message';
     }
